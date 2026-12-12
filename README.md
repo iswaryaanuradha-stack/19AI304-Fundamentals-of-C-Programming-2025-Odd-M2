@@ -17,8 +17,7 @@
   
 # Date : 
 # Aim:
- To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
-# Algorithm:
+To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 ### Step 1:
   Start
 ### Step 2: 
@@ -56,7 +55,44 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double m1, m2, m3, avg;
+    double eps = 1e-6;
+
+    printf("Enter marks for three subjects: ");
+    scanf("%lf %lf %lf", &m1, &m2, &m3);
+
+    avg = (m1 + m2 + m3) / 3.0;
+
+    printf("Average: %.2lf\n", avg);
+
+    if (avg > 90.0 || fabs(avg - 90.0) < eps) {
+        printf("Grade: A\n");
+    } else {
+        if (avg > 80.0 || fabs(avg - 80.0) < eps) {
+            printf("Grade: B\n");
+        } else {
+            if (avg > 70.0 || fabs(avg - 70.0) < eps) {
+                printf("Grade: C\n");
+            } else {
+                if (avg > 60.0 || fabs(avg - 60.0) < eps) {
+                    printf("Grade: D\n");
+                } else {
+                    printf("Grade: F\n");
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="946" height="240" alt="{66B32631-E90C-4B0E-9B33-8F493AF80D3F}" src="https://github.com/user-attachments/assets/8a4feb44-6401-4639-9d3c-d3bd39ec51d8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +124,21 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num = 15;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", num, i, num * i);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="963" height="448" alt="{30275FD6-C312-429C-A751-BC23A594DA76}" src="https://github.com/user-attachments/assets/b5d903dd-33f4-490a-9490-e21bd2ab1425" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +181,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, i = 2, isPrime = 1;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &num);
+
+    if (num <= 1) {
+        isPrime = 0;
+    } else {
+        while (i * i <= num) {
+            if (num % i == 0) {
+                isPrime = 0;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (isPrime == 1) {
+        printf("%d is a prime number.\n", num);
+    } else {
+        printf("%d is not a prime number.\n", num);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="925" height="265" alt="{98CBA9AE-6DFC-4D67-974F-5BD282DD4D86}" src="https://github.com/user-attachments/assets/4ca9ea56-8dff-4981-876e-c7fa070d9028" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -148,7 +229,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  54321
  ```
 # Date : 
-# Aim:
+#Aim:
  To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
 ### Step 1:
@@ -179,7 +260,27 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    printf("Enter the number of rows: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="924" height="380" alt="{D16D28BC-8046-4002-A663-E61D6EC46243}" src="https://github.com/user-attachments/assets/1aed1cd8-a671-4d8a-9aaa-950c0fb085f5" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
