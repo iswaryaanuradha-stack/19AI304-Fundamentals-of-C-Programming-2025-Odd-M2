@@ -56,7 +56,44 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    float m1, m2, m3, avg;
+    const float EPS = 0.0001; // safe comparison ku
+
+    printf("Enter marks of 3 subjects: ");
+    scanf("%f %f %f", &m1, &m2, &m3);
+
+    avg = (m1 + m2 + m3) / 3.0;
+    printf("Average = %.2f\n", avg);
+
+    // Nested if-else with safe comparison
+    if (avg + EPS >= 90.0) {
+        printf("Grade: A\n");
+    } else {
+        if (avg + EPS >= 80.0) {
+            printf("Grade: B\n");
+        } else {
+            if (avg + EPS >= 70.0) {
+                printf("Grade: C\n");
+            } else {
+                if (avg + EPS >= 60.0) {
+                    printf("Grade: D\n");
+                } else {
+                    printf("Grade: F\n");
+                }
+            }
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter marks of 3 subjects: 85 90 78
+Average = 84.33
+Grade: B
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +125,29 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num = 15;
+    int i;
+
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", num, i, num * i);
+    }
+
+    return 0;
+}
 # Output:
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +190,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i = 2, count = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n <= 1) {
+        printf("%d is not a prime number\n", n);
+        return 0;
+    }
+
+    while (i < n) {
+        if (n % i == 0) {
+            count++;
+            break;
+        }
+        i++;
+    }
+
+    if (count == 0) {
+        printf("%d is a prime number\n", n);
+    } else {
+        printf("%d is not a prime number\n", n);
+    }
+
+    return 0;
+}
+
 # Output:
+Enter a number: 7
+7 is a prime number
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +271,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i = 2, count = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n <= 1) {
+        printf("%d is not a prime number\n", n);
+        return 0;
+    }
+
+    while (i < n) {
+        if (n % i == 0) {
+            count++;
+            break;
+        }
+        i++;
+    }
+
+    if (count == 0) {
+        printf("%d is a prime number\n", n);
+    } else {
+        printf("%d is not a prime number\n", n);
+    }
+
+    return 0;
+}
 # Output:
+Enter a number: 7
+7 is a prime number
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +355,32 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+#program :
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+#output :
+1 2 3 4 5 6 7 0 7 6 5 4 3 2 1
+2 3 4 5 6 7 0 7 6 5 4 3 2
+3 4 5 6 7 0 7 6 5 4 3
+4 5 6 7 0 7 6 5 4
+5 6 7 0 7 6 5
+6 7 0 7 6
+7 0 7
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
